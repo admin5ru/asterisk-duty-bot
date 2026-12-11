@@ -1,0 +1,32 @@
+# asterisk-duty-bot config: copy to config.toml and fill in your people.
+#
+# Order of [people] = ring order on the "ring everyone" step.
+# channels go straight into Asterisk Dial(): here a Telegram leg through a
+# tg2sip gateway plus a desk phone. The PJSIP/... parts without "#" are taken
+# as desk phones: those are the members paused in the daytime queues.
+# No commas anywhere: values end up in Gosub arguments.
+
+rotation = ["ivan", "petr"]          # weekly alternation of the on-duty person
+managers = ["boss_example"]          # Telegram usernames that may change anyone's status, not on duty themselves
+day_queues = ["support", "support2"] # daytime queues where people marked away are paused
+
+[schedule]
+timezone = "Europe/Moscow"
+work_start = "09:30"                 # Mon-Fri; "until morning" and return dates end at this time
+week_start = "03:00"                 # the rotation switches on Monday at this time
+work_hours = "пн–пт 09:30–18:00"     # shown in the help; the dialplan decides what is off-hours
+
+[people.petr]
+name = "Пётр"
+tg = "petr_example"
+channels = "PJSIP/tg#petr_example@telegram-endpoint&PJSIP/101"
+
+[people.ivan]
+name = "Иван"
+tg = "ivan_example"
+channels = "PJSIP/tg#ivan_example@telegram-endpoint&PJSIP/102"
+
+[people.maria]
+name = "Мария"
+tg = "maria_example"
+channels = "PJSIP/tg#maria_example@telegram-endpoint&PJSIP/103"

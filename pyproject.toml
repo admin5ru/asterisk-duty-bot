@@ -1,0 +1,19 @@
+[project]
+name = "dutybot"
+version = "0.1.0"
+description = "Off-hours duty rotation for Asterisk, managed from a Telegram group: the bot writes the on-call plan to AstDB"
+requires-python = ">=3.13"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
+dependencies = [
+    "aiogram==3.34.0",
+    "tzdata",
+]
+
+[project.scripts]
+dutybot = "dutybot.bot:main"
+duty = "dutybot.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.10.3,<0.11"]
+build-backend = "uv_build"

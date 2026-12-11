@@ -1,0 +1,13 @@
+services:
+  bot:
+    build:
+      context: .
+      network: host   # build downloads go out like the host does, independent of ufw FORWARD policy
+    image: dutybot:local
+    restart: unless-stopped
+    # AMI listens on 127.0.0.1 only; host networking reaches it without opening anything.
+    network_mode: host
+    env_file: .env
+    volumes:
+      - ./config.toml:/app/config.toml:ro
+    # logs: daemon default (/etc/docker/daemon.json: local driver, rotated and compressed)
